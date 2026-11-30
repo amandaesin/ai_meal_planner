@@ -1,0 +1,43 @@
+name,ingredients,minutes,n_steps,n_ingredients,calories,fat,sugar,sodium,protein,saturated_fat,carbs
+alfredo bake,pasta;broccoli florets;mushroom;cooked chicken;alfredo sauce;garlic cloves;mozzarella cheese;parmesan cheese;butter,30,6,9,461.9,26.0,8.0,15.0,60.0,43.0,15.0
+baked rigatoni with aurora sauce,rigatoni pasta;butter;flour;milk;tomato sauce;salt;pepper;parmesan cheese;breadcrumbs,25,9,9,643.4,45.0,14.0,34.0,50.0,86.0,22.0
+one pan potatoes and pepper steak,potatoes;london broil beef;garlic powder;ground black pepper;olive oil;green bell pepper,30,10,6,414.9,23.0,9.0,3.0,58.0,22.0,13.0
+twin oaks baked stuffed shrimp,jumbo shrimp;butter;garlic clove;fresh parsley;buttery crackers;fine breadcrumbs,30,11,6,835.0,94.0,5.0,42.0,67.0,157.0,12.0
+grown up hamburger,veggie burger;cooking spray;fat-free swiss cheese;orange bell pepper;roma tomato;iceberg lettuce;hamburger bun;fat-free mayonnaise;dijon mustard,7,11,9,278.4,10.0,32.0,30.0,32.0,3.0,12.0
+shrimp  mango  and avocado salad with sweet   spicy dressing,fresh spinach leaves;cooked shrimp;mangoes;avocado;seasoned rice vinegar;lime juice;splenda sugar substitute;ground cayenne pepper,16,6,8,154.9,8.0,38.0,19.0,25.0,4.0,5.0
+brown rice salad with grilled chicken,cooked brown rice;grilled chicken breasts;sweet red pepper;celery ribs;green onion;fresh parsley;cider vinegar;olive oil;lemon juice;salt;pepper,20,4,11,195.1,10.0,4.0,13.0,25.0,5.0,6.0
+chicken with leeks and cream,chicken;leeks;olive oil;garlic clove;salt and pepper;nutmeg;whipping cream,20,13,7,446.1,50.0,7.0,5.0,59.0,57.0,2.0
+marinated teriyaki tofu,extra firm tofu;low sodium soy sauce;rice vinegar;sesame oil;honey;ground ginger;cooking spray,20,9,7,236.3,20.0,41.0,34.0,37.0,12.0,4.0
+bacon and ranch chicken with parmesan ranch rice,boneless skinless chicken breasts;ranch dressing;cheddar cheese;bacon;white rice;water;dry ranch dressing mix;parmesan cheese;dried parsley flakes;dried celery flakes,30,16,10,826.0,77.0,5.0,46.0,96.0,88.0,13.0
+sweet marinara over zucchini  raw vegan,mangoes;cherry tomatoes;basil;zucchini;red bell pepper,15,4,5,289.0,4.0,233.0,1.0,16.0,3.0,22.0
+chris s reuben sandwich,multi-grain bread;corned beef;provolone cheese;sauerkraut;dijon mustard;horseradish sauce,20,6,6,330.0,23.0,26.0,36.0,37.0,35.0,10.0
+cheeseburger sloppy joes,lean ground beef;white onion;garlic clove;barbecue sauce;ketchup;worcestershire sauce;salt;pepper;hamburger buns;cheddar cheese;dill pickles,20,4,11,506.2,34.0,62.0,61.0,68.0,55.0,13.0
+beez s meat spheres  aka meatballs,ground beef;italian seasoned breadcrumbs;parmesan cheese;parsley;garlic clove;milk;eggs;salt and pepper,30,6,8,376.2,34.0,4.0,19.0,58.0,45.0,3.0
+pasta da vinci sauce,sliced mushrooms;olive oil;beef broth;madeira wine;cream cheese;parmesan cheese;butter;heavy cream;garlic cloves;ground pepper,35,11,10,366.3,49.0,7.0,21.0,11.0,89.0,1.0
+pat s famous hot wings,dry rub seasonings;kosher salt;cayenne pepper;chicken wings;lemon-pepper seasoning;salted butter;minced garlic clove;hot sauce;brown sugar;apple cider vinegar;worcestershire sauce,45,15,11,949.3,108.0,28.0,82.0,135.0,118.0,2.0
+parmesan chicken casserole,macaroni noodles;dry breadcrumbs;italian seasoning;dry parmesan cheese;boneless skinless chicken breast;olive oil;butter;marinara sauce;pre-shredded mozzarella cheese,45,8,9,931.4,30.0,82.0,62.0,115.0,37.0,42.0
+chicken enchiladas made healthier,chicken breasts;reduced-fat monterey jack cheese;fresh chives;garlic;ground cumin;black pepper;enchilada sauce;corn tortillas;reduced-fat cheddar cheese;ripe olives,45,11,10,232.9,12.0,8.0,51.0,23.0,12.0,9.0
+bombay chicken curry,chicken;onions;garlic cloves;green chilies;fresh ginger;ground coriander;ground cumin;ground turmeric;chili powder;chopped tomatoes;coconut cream,53,6,11,486.6,49.0,39.0,6.0,63.0,71.0,6.0
+easy shrimp pasta for two,balsamic vinaigrette;shrimp;roma tomato;cream cheese;red pepper flakes;fresh basil;fettuccine;parmesan cheese,45,14,8,409.3,20.0,15.0,31.0,51.0,31.0,15.0
+pork chops stuffed with smoked gouda and bacon,smoked gouda cheese;bacon;fresh parsley;garlic clove;black pepper;pork chops;olive oil;salt and pepper,35,8,8,198.2,26.0,2.0,15.0,18.0,38.0,0.0
+oven barbecued pork chops,pork chops;onion;vinegar;water;brown sugar;worcestershire sauce;ketchup;salt;pepper;cayenne,60,6,10,378.0,27.0,31.0,31.0,83.0,29.0,3.0
+french chicken in vinegar sauce,olive oil flavored cooking spray;onions;boneless skinless chicken thighs;dry white wine;fat-free chicken broth;catsup;balsamic vinegar;fresh tarragon;salt;crushed red pepper flakes;black pepper,40,10,11,284.1,10.0,28.0,26.0,70.0,8.0,4.0
+italian pasta stir fry,linguine;tomatoes;onion;zucchini;fresh parsley;olive oil;garlic;dried basil;oregano leaves;salt;ground black pepper;fresh parmesan cheese,60,16,12,202.8,6.0,12.0,5.0,15.0,5.0,11.0
+lemon cinnamon chicken,lemon;cinnamon;olive oil;shallots;chicken broth;chicken breasts;cornstarch,45,7,7,314.1,26.0,0.0,11.0,64.0,22.0,2.0
+spicy tomato chicken,seasoned flour;chili powder;chicken thighs;vegetable oil;onion;chicken broth;garlic cloves;tomato paste;zucchini;red ripe tomato,50,13,10,513.0,51.0,29.0,29.0,77.0,45.0,4.0
+honey   rosemary fried chicken,chicken;all-purpose flour;garlic powder;salt;white pepper;buttermilk;peanut oil;honey;butter;rosemary,44,14,10,542.8,35.0,148.0,54.0,59.0,37.0,18.0
+easy green chili,butter;onion;garlic;boneless skinless chicken breasts;green chili salsa;ground cumin;cream of chicken soup;half-and-half;sour cream;cheddar cheese,40,7,10,372.1,38.0,15.0,47.0,43.0,67.0,5.0
+beef and portabella stew,flour;salt;dried thyme;pepper;dried rosemary;stewing beef;margarine;leeks;garlic clove;portabella mushrooms;beef broth;tomato paste,110,21,12,261.7,26.0,6.0,23.0,34.0,31.0,3.0
+chicken honey glazed,skinless chicken breasts;flour;salt and pepper;honey;lemon juice;soy sauce;olive oil,100,6,7,484.9,11.0,189.0,20.0,110.0,6.0,16.0
+cuisinart food processor pizza dough,active dry yeast;granulated sugar;warm water;all-purpose flour;kosher salt;extra virgin olive oil,85,12,6,279.7,4.0,3.0,18.0,15.0,2.0,18.0
+ghana jollof rice  with chicken and ham  full meal,water;chicken;stewed tomatoes;salt;black pepper;smoked ham;rice;onion;green cabbage;fresh green beans;ground cinnamon;cayenne pepper,80,10,12,508.7,40.0,27.0,40.0,70.0,37.0,10.0
+hully gully  frito chili salad,chili;lettuce;tomatoes;onion;corn chips;monterey jack cheese;sour cream;garlic powder;salsa,90,10,9,588.9,57.0,32.0,77.0,61.0,101.0,13.0
+spinach and lentil soup,brown lentils;water;olive oil;onion;garlic cloves;spinach;ground cumin;fresh lemon rind;vegetable stock;fresh coriander,95,9,10,383.0,5.0,13.0,1.0,52.0,2.0,20.0
+potato pizza hot dish,potatoes;condensed cheddar cheese soup;milk;ground beef;onion;pizza sauce;mozzarella cheese,115,13,7,510.4,46.0,12.0,41.0,64.0,76.0,8.0
+pheasant mulligan with dumplings,pheasants;carrots;onions;cabbage;potatoes;butter;salt and pepper;flour;baking powder;salt;egg;milk,75,11,12,585.8,35.0,15.0,18.0,103.0,40.0,13.0
+cabbage rolls for 2,cabbage leaves;ground beef;pork sausage;onion;cooked rice;worcestershire sauce;dijon mustard;egg;tomato juice;brown sugar,70,13,10,438.8,40.0,30.0,33.0,50.0,45.0,8.0
+millennium meatloaf  using vegemite,beef mince;onion;garlic cloves;carrot;tomato sauce;plum sauce;vegemite;egg;breadcrumbs;cheddar cheese,85,6,10,684.6,65.0,17.0,33.0,79.0,91.0,11.0
+toad in the hole with bacon,sausages;bacon;onion;vegetable oil;plain flour;salt;egg;milk;coarse grain mustard;worcestershire sauce;chicken stock,75,19,11,968.7,117.0,19.0,59.0,65.0,108.0,12.0
+tom s cheeseburger meatloaf,lean ground turkey;fine dry breadcrumbs;dill pickle relish;low-fat cheddar cheese;onion;tomato sauce;brown sugar twin,65,10,7,238.6,12.0,13.0,29.0,38.0,12.0,7.0
+summer squash frittata,butter;zucchini;summer squash;onion;eggs;sour cream;kosher salt;fresh ground black pepper;fresh basil leaf;cheese,69,7,10,288.9,34.0,11.0,24.0,32.0,53.0,2.0
+my italian meatballs,ground beef;garlic cloves;oregano;parmigiano-reggiano cheese;italian seasoned breadcrumbs;egg;water;salt;pepper,65,5,9,279.5,28.0,1.0,8.0,46.0,36.0,1.0
