@@ -17,7 +17,29 @@ def load_recipes():
 
     return recipes
 
-recipes = load_recipes()
-print(recipes[0]["name"])
-print(recipes[0]["minutes"])
-print(recipes[0]["n_steps"])
+def short_time(minutes):
+    if minutes <= 20:
+        return 1
+    elif minutes < 40:
+        return (40 - minutes) / (40 -20)
+    else:
+        return 0
+
+def medium_time(minutes):
+    if minutes <= 20 or minutes >= 70:
+        return 0
+    elif minutes < 35:
+        return (minutes - 20) / (35 -20)
+    elif minutes <= 50:
+        return 1
+    else:
+        return (70 - minutes) / (70 - 50)
+
+def long_time(minutes):
+    if minutes <= 50:
+        return 0
+    elif minutes < 70:
+        return (minutes - 50) / (70 - 50)
+    else:
+        return 1
+
