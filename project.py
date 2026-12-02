@@ -17,4 +17,6 @@ def load_recipes():
 
     return recipes
 
-
+#Give each recipe a difficulty score
+def difficulty_score(recipe):
+    return recipe["n_steps"] + recipe["n_ingredients"]

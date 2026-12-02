@@ -29,10 +29,6 @@ def long_time(minutes):
     else:
         return 1
 
-#Give each recipe a difficulty score
-def difficulty_score(recipe):
-    return recipe["n_steps"] + recipe["n_ingredients"]
-
 #Fuzzy membership for easy recipes
 def easy_difficulty(score):
     if score <= 10:
