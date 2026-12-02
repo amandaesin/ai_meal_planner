@@ -10,12 +10,12 @@ INPUT_FILE = "RAW_recipes.csv"
 OUTPUT_FILE = "recipes.csv"
 RECIPES_PER_GROUP = 14
 
-# Some descriptions are very long so increase the field size limit
+# Some descriptions are long so increases field size limit
 csv.field_size_limit(10**8)
 
 
 def time_group(minutes):
-    # Sort recipe into short, medium or long cooking time
+    # Sort recipe into short medium or long cooking time
     if minutes <= 30:
         return "short"
     elif minutes <= 60:
@@ -26,7 +26,6 @@ def time_group(minutes):
 
 groups = {"short": [], "medium": [], "long": []}
 
-# Read all recipes from the dataset
 with open(INPUT_FILE, "r", encoding="utf-8") as file:
     reader = csv.DictReader(file)
 
@@ -35,11 +34,11 @@ with open(INPUT_FILE, "r", encoding="utf-8") as file:
         n_ingredients = int(row["n_ingredients"])
         calories = ast.literal_eval(row["nutrition"])[0]
 
-        # Only keep main dishes for the meal plan
+        # Only keep main dishes for meal plan
         if "main-dish" not in row["tags"]:
             continue
 
-        # Skip recipes with unrealistic times, calories or too many ingredients
+        # Skip recipes with unrealistic times calories or too many ingredients
         if minutes < 5 or minutes > 120 or n_ingredients > 12:
             continue
         if calories < 150 or calories > 1200:
@@ -54,7 +53,7 @@ chosen = []
 for group in groups.values():
     chosen += random.sample(group, RECIPES_PER_GROUP)
 
-# Save chosen recipes with only the columns we need
+# Save chosen recipes to recipes.csv
 with open(OUTPUT_FILE, "w", newline="", encoding="utf-8") as file:
     writer = csv.writer(file)
     writer.writerow(["name", "ingredients", "minutes", "n_steps", "n_ingredients",
@@ -64,7 +63,7 @@ with open(OUTPUT_FILE, "w", newline="", encoding="utf-8") as file:
         ingredients = ast.literal_eval(row["ingredients"])
         nutrition = ast.literal_eval(row["nutrition"])
 
-        # Ingredients are separated by ; in the output file
+        # Ingredients are separated by ; in output file
         writer.writerow([row["name"].strip(), ";".join(ingredients), row["minutes"],
                          row["n_steps"], row["n_ingredients"]] + nutrition)
 
