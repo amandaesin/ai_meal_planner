@@ -12,6 +12,10 @@ def load_recipes():
             row["n_ingredients"] = int(row["n_ingredients"])
             row["calories"] = float(row["calories"])
             row["protein"] = float(row["protein"])
+            row["sugar"] = float(row["sugar"])
+            row["sodium"] = float(row["sodium"])
+            row["saturated_fat"] = float(row["saturated_fat"])
+
 
             recipes.append(row)
 
@@ -20,3 +24,107 @@ def load_recipes():
 #Give each recipe a difficulty score
 def difficulty_score(recipe):
     return recipe["n_steps"] + recipe["n_ingredients"]
+
+#Give each recipe a healthiness score 
+def health_score(recipe):
+    score = 0
+
+    if recipe["sugar"] <= 5:
+        score += 2
+    elif recipe ["sugar"] < 15:
+        score += 1
+
+    if recipe["sodium"] <= 5:
+            score += 2
+    elif recipe ["sodium"] < 15:
+            score += 1
+
+    if recipe["saturated_fat"] <= 5:
+                score += 2
+    elif recipe ["saturated_fat"] < 15:
+                score += 1
+
+    return score
+
+INGREDIENT_COSTS = {
+    # Meat and seafood
+    "chicken": 4.50,
+    "ground beef": 5.00,
+    "beef": 5.50,
+    "steak": 7.00,
+    "salmon": 7.00,
+    "shrimp": 5.50,
+    "pork": 3.50,
+    "bacon": 2.25,
+    "sausage": 2.75,
+
+    # Dairy
+    "cheese": 1.75,
+    "mozzarella": 1.75,
+    "cheddar": 1.75,
+    "parmesan": 1.50,
+    "milk": 0.80,
+    "cream": 1.25,
+    "sour cream": 1.00,
+    "butter": 0.80,
+    "egg": 0.40,
+    "eggs": 0.80,
+
+    # Grains and starches
+    "rice": 0.75,
+    "pasta": 1.00,
+    "bread": 0.75,
+    "potato": 1.00,
+    "potatoes": 1.50,
+    "tortilla": 0.75,
+    "noodles": 1.00,
+
+    # Vegetables
+    "broccoli": 1.50,
+    "tomato": 1.25,
+    "tomatoes": 1.75,
+    "onion": 0.60,
+    "onions": 0.90,
+    "carrot": 0.45,
+    "carrots": 0.75,
+    "zucchini": 1.00,
+    "bell pepper": 1.25,
+    "mushroom": 1.50,
+    "spinach": 1.25,
+
+    # Pantry items
+    "garlic": 0.30,
+    "salt": 0.05,
+    "black pepper": 0.05,
+    "sugar": 0.20,
+    "flour": 0.35,
+    "vegetable oil": 0.35,
+    "olive oil": 0.60,
+    "soy sauce": 0.35,
+    "tomato sauce": 1.00,
+    "broth": 0.90,
+    "stock": 0.90,
+    "water": 0.00
+}
+
+# Gives each recipe an estimated cost
+def estimate_cost(recipe):
+    total_cost = 0
+
+    ingredients = recipe["ingredients"].split(";")
+
+    for ingredient in ingredients:
+        ingredient = ingredient.lower().strip()
+
+        found = False
+
+        for item in INGREDIENT_COSTS:
+            if item in ingredient:
+                total_cost += INGREDIENT_COSTS[item]
+                found = True
+                break
+
+        if not found:
+            total_cost += 1.00
+
+    return round(total_cost, 2)
