@@ -128,3 +128,46 @@ def estimate_cost(recipe):
             total_cost += 1.00
 
     return round(total_cost, 2)
+
+#Gets the user's preferences
+def get_user_preferences():
+      budget = float(input("Enter your budget: "))
+      max_time =int(input("Enter your maximum cooking time:"))
+      healthiness = input(
+            "Preferred healthiness (low, medium, high): "
+      )
+
+      ingredients = input(
+            "Enter ingredients you already have, serparated by commas: "
+      )
+
+      ingredients = [
+            item.strip().lower()
+            for item in ingredients.split(",")
+      ]
+
+      return {
+            "budget": budget,
+            "max_time": max_time,
+            "healthiness": healthiness,
+            "ingredients": ingredients
+      }
+
+#Counts how many recipe ingredients the user already has
+def ingredient_reuse(recipe, user_ingredients):
+      recipe_ingredients = recipe["ingredients"].split(";")
+
+      matches = 0
+
+      for ingredient in recipe_ingredients:
+            ingredient =ingredient.strip().lower()
+
+            for user_ingredient in user_ingredients:
+                  if user_ingredient in ingredient:
+                        matches += 1
+                        break
+
+      return matches      
+
+load_recipes()
+get_user_preferences()
