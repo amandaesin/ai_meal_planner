@@ -169,5 +169,28 @@ def ingredient_reuse(recipe, user_ingredients):
 
       return matches      
 
-load_recipes()
-get_user_preferences()
+#Finds recipe that fit the user's nudget and cooking time 
+def valid_recipes(recipes, user):
+      valid =[]
+
+      for recipe in recipes:
+            cost = estimate_cost(recipe)
+
+            if recipe["minutes"] <= user["max_time"] and cost <= user["budget"]:
+                  valid.append(recipe)
+
+      return valid          
+
+recipes = load_recipes()
+user = get_user_preferences()
+
+options = valid_recipes(recipes, user)
+
+print("Recipes that fit your budget and time:")
+
+for recipe in options:
+    print(
+        recipe["name"],
+        "- time:", recipe["minutes"],
+        "- cost:", estimate_cost(recipe)
+    )
