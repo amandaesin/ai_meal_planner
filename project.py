@@ -181,16 +181,34 @@ def valid_recipes(recipes, user):
 
       return valid          
 
-recipes = load_recipes()
-user = get_user_preferences()
+#A* search for a meal plan
+def meal_plan_search(recipes, user):
+      recipes = valid_recipes(recipes, user)
+      startState = (tuple(), 0, 0)
+      def isGoal(state):
+            chosen_recipes, total_cost, total_time = state
 
-options = valid_recipes(recipes, user)
+            return len(chosen_recipes) == 3
 
-print("Recipes that fit your budget and time:")
+      def expFun(state):
+            chosen_recipes, total_cost, total_time = state
+            nextStates = []
 
-for recipe in options:
-    print(
-        recipe["name"],
-        "- time:", recipe["minutes"],
-        "- cost:", estimate_cost(recipe)
-    )
+            for recipe in recipes:
+
+                  if recipe["name"] in chosen_recipes:
+                        continue 
+
+                  new_cost = total_cost + estimate_cost(recipe)
+                  new_time = total_time + recipe["minutes"]
+
+                  if new_cost <= user["budget"] and new_time <= user["max_time"]:
+
+                        new_recipes = chosen_recipes + (recipe["name"],)
+
+                        nextState = (
+                              new_recipes,
+                              new_cost,
+                              new_time
+                        )
+                        nextStates.append(nextState)
