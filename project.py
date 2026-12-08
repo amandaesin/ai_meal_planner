@@ -206,8 +206,8 @@ def meal_plan_search(recipes, user):
 
             for recipe in recipes:
 
-                  if recipe["name"] in chosen_recipes:
-                        continue 
+                  if chosen_recipes and recipe["name"] <= chosen_recipes[-1]:
+                        continue
 
                   new_cost = total_cost + estimate_cost(recipe)
                   new_time = total_time + recipe["minutes"]
@@ -224,8 +224,16 @@ def meal_plan_search(recipes, user):
                         nextStates.append((nextState, recipe))
             return nextStates
 
+      # Score each recipe once so we don't redo it every time
+      scores = {}
+      for recipe in recipes:
+            scores[recipe["name"]] = suitability(recipe, user)
+      best_step = 1 - max(scores.values()) if scores else 0
+
+      # Each meal left costs at least the best possible step cost
       def hValue(state):
-        return 0
+            meals_left = user["number_of_meals"] - len(state[0])
+            return meals_left * best_step
 
        ## Start with the empty meal plan
       frontier = {
@@ -263,7 +271,7 @@ def meal_plan_search(recipes, user):
         for nextState, recipe in expFun(current):
 
             # Get fuzzy suitability score from 0 to 1
-            score = suitability(recipe, user)
+            score = scores[recipe["name"]]
 
             stepCost = 1 - score
 
