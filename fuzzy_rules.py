@@ -135,7 +135,25 @@ def ingredient_match(recipe, user):
                 break
     return have / len(recipe_ingredients)
 
-# Forgives each reciped a suitability score from 0-1
+# Fuzzy membership for having a lot of the ingredients
+def many_ingredients(match):
+    if match <= 0.1:
+        return 0
+    elif match < 0.4:
+        return (match - 0.1) / (0.4 - 0.1)
+    else:
+        return 1
+
+# Fuzzy membership for having none of the ingredients
+def no_ingredients(match):
+    if match == 0:
+        return 1
+    elif match < 0.2:
+        return (0.2 - match) / 0.2
+    else:
+        return 0
+
+# Gives each recipe a suitability score from 0-1
 def suitability(recipe, user):
     minutes = int(recipe["minutes"])
     difficulty = int(recipe["n_steps"]) + int(recipe["n_ingredients"])
@@ -155,15 +173,15 @@ def suitability(recipe, user):
     # High suitability rules
     rule1 = min(short_time(minutes), easy_difficulty(difficulty))
     rule2 = min(wants_healthy, high_health(health))
-    rule3 = min(cheap_cost(cost), match)
-    high = max(rule1, rule2, rule3)
+    rule3 = cheap_cost(cost)
+    rule4 = many_ingredients(match)
+    high = max (rule1, rule2, rule3, rule4)
 
     medium = max(medium_time(minutes), medium_difficulty(difficulty), medium_cost(cost))
 
     # Rules for low suitability
     rule5 = min(wants_healthy, low_health(health))
-    low = max(long_time(minutes), hard_difficulty(difficulty), expensive_cost(cost), rule5)
-
+    low = max(long_time(minutes), hard_difficulty(difficulty), expensive_cost(cost), rule5, no_ingredients(match))
     # Defuzzification using weighted average
     total = high + medium + low
     if total == 0:
