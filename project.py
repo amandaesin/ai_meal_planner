@@ -1,4 +1,5 @@
 import csv
+from fuzzy_rules import suitability
 
 def load_recipes():
     recipes = []
@@ -15,6 +16,9 @@ def load_recipes():
             row["sugar"] = float(row["sugar"])
             row["sodium"] = float(row["sodium"])
             row["saturated_fat"] = float(row["saturated_fat"])
+
+            row["cost"] = estimate_cost(row)
+            row["healthiness"] = health_score(row)
 
 
             recipes.append(row)
@@ -135,7 +139,7 @@ def get_user_preferences():
       max_time =int(input("Enter your maximum cooking time:"))
       healthiness = input(
             "Preferred healthiness (low, medium, high): "
-      )
+      ).lower()
 
       ingredients = input(
             "Enter ingredients you already have, serparated by commas: "
@@ -146,11 +150,17 @@ def get_user_preferences():
             for item in ingredients.split(",")
       ]
 
+      number_of_meals = int(
+        input("How many meals would you like in your meal plan? ")
+    )
+
+
       return {
             "budget": budget,
             "max_time": max_time,
             "healthiness": healthiness,
-            "ingredients": ingredients
+            "ingredients": ingredients,
+            "number_of_meals": number_of_meals
       }
 
 #Counts how many recipe ingredients the user already has
@@ -188,7 +198,7 @@ def meal_plan_search(recipes, user):
       def isGoal(state):
             chosen_recipes, total_cost, total_time = state
 
-            return len(chosen_recipes) == 3
+            return len(chosen_recipes) == user["number_of_meals"]
 
       def expFun(state):
             chosen_recipes, total_cost, total_time = state
@@ -211,4 +221,86 @@ def meal_plan_search(recipes, user):
                               new_cost,
                               new_time
                         )
-                        nextStates.append(nextState)
+                        nextStates.append((nextState, recipe))
+            return nextStates
+
+      def hValue(state):
+        return 0
+
+       ## Start with the empty meal plan
+      frontier = {
+        startState: {
+            "val": 0,
+            "hval": hValue(startState)
+        }
+    }
+
+    # Keep track of states that have already been explored
+      explored = {}
+
+      while len(frontier) > 0:
+
+        # Choose the state with the lowest
+        # f(n) = g(n) + h(n)
+        current = min(
+            frontier.keys(),
+            key=lambda state:
+                frontier[state]["val"] + frontier[state]["hval"]
+        )
+
+        # Remove the chosen state from the frontier
+        currentData = frontier.pop(current)
+
+        # g(n) = fuzzy search cost so far
+        currentCost = currentData["val"]
+
+        explored[current] = currentCost
+
+        if isGoal(current):
+            return current, currentCost, len(explored)
+
+        # Generate possible recipes to add next
+        for nextState, recipe in expFun(current):
+
+            # Get fuzzy suitability score from 0 to 1
+            score = suitability(recipe, user)
+
+            stepCost = 1 - score
+
+            # Add this recipe's search cost
+            newVal = currentCost + stepCost
+
+            if nextState in explored:
+                continue
+
+            if (
+                nextState not in frontier
+                or newVal < frontier[nextState]["val"]
+            ):
+
+                frontier[nextState] = {
+                    "val": newVal,
+                    "hval": hValue(nextState)
+                }
+      return None, None, len(explored)
+
+#TESTING
+if __name__ == "__main__":
+    recipes = load_recipes()
+    user = get_user_preferences()
+
+    meal_plan, search_cost, states_explored = meal_plan_search(recipes, user)
+
+    if meal_plan is None:
+        print("No valid meal plan found.")
+    else:
+        chosen_recipes, total_cost, total_time = meal_plan
+
+        print("\nMeal Plan:")
+        for recipe in chosen_recipes:
+            print("-", recipe)
+
+        print("\nTotal Cost: $", round(total_cost, 2))
+        print("Total Time:", total_time, "minutes")
+        print("A* Search Cost:", round(search_cost, 2))
+        print("States Explored:", states_explored)
