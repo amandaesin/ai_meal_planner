@@ -1,5 +1,5 @@
 from project import load_recipes, meal_plan_search
-from fuzzy_rules import suitability
+from fuzzy_rules import suitability, ingredient_match
 
 # Picks the cheapest recipes only
 def cheapest_plan(recipes, user, meals):
@@ -18,7 +18,24 @@ def show_plan(name, plan, user):
     total_cost = sum(r["cost"] for r in plan)
     total_time = sum(r["minutes"] for r in plan)
     avg_score = sum(suitability(r, user) for r in plan) / len(plan)
-    print(name, "- cost:", round(total_cost, 2), "- time:", total_time, "- avg suitability:", round(avg_score, 2))
+    print(name, "- cost:", round(total_cost, 2), "- time:", total_time, "- avg suitability:", round(avg_score, 2), "- match:", match_score(plan, user))
+
+# Checks how many of the user's preferences the plan meets (0 to 1)
+def match_score(plan, user):
+    met = 0
+    # Under budget
+    if sum(r["cost"] for r in plan) <= user["budget"]:
+        met += 1
+    # Every meal under time limit
+    if all(r["minutes"] <= user["max_time"] for r in plan):
+        met += 1
+    # Healthy enough if user wants healthy food
+    if user["healthiness"] != "high" or all(r["healthiness"] >= 4 for r in plan):
+        met += 1
+    # Every meal uses at least one ingredient the user has
+    if all(ingredient_match(r, user) > 0 for r in plan):
+        met += 1
+    return met / 4
 
 # Testing with 5 users
 if __name__ == "__main__":
