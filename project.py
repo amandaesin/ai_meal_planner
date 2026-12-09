@@ -133,10 +133,19 @@ def estimate_cost(recipe):
 
     return round(total_cost, 2)
 
+# Keeps asking until the user types a number
+def ask_number(question):
+    while True:
+        answer = input(question)
+        try:
+            return float(answer)
+        except ValueError:
+            print("Please enter a number.")
+
 #Gets the user's preferences
 def get_user_preferences():
-      budget = float(input("Enter your budget: "))
-      max_time =int(input("Enter your cooking time per meal(minutes): "))
+      budget = ask_number("Enter your budget: ")
+      max_time = int(ask_number("Enter your cooking time per meal (minutes): "))
       healthiness = input(
             "Preferred healthiness (low, medium, high): "
       ).lower()
@@ -150,10 +159,8 @@ def get_user_preferences():
             for item in ingredients.split(",")
       ]
 
-      number_of_meals = int(
-        input("How many meals would you like in your meal plan? ")
-    )
-
+      number_of_meals = int(ask_number("How many meals would you like in your meal plan? "))
+        
 
       return {
             "budget": budget,
