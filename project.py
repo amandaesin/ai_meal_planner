@@ -136,7 +136,7 @@ def estimate_cost(recipe):
 #Gets the user's preferences
 def get_user_preferences():
       budget = float(input("Enter your budget: "))
-      max_time =int(input("Enter your maximum cooking time:"))
+      max_time =int(input("Enter your cooking time per meal(minutes): "))
       healthiness = input(
             "Preferred healthiness (low, medium, high): "
       ).lower()
@@ -186,7 +186,7 @@ def valid_recipes(recipes, user):
       for recipe in recipes:
             cost = estimate_cost(recipe)
 
-            if recipe["minutes"] <= user["max_time"] and cost <= user["budget"]:
+            if (recipe["minutes"] <= user["max_time"] and cost <= user["budget"]):
                   valid.append(recipe)
 
       return valid          
@@ -212,7 +212,7 @@ def meal_plan_search(recipes, user):
                   new_cost = total_cost + estimate_cost(recipe)
                   new_time = total_time + recipe["minutes"]
 
-                  if new_cost <= user["budget"] and new_time <= user["max_time"]:
+                  if new_cost <= user["budget"]:
 
                         new_recipes = chosen_recipes + (recipe["name"],)
 
