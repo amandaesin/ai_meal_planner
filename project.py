@@ -312,10 +312,12 @@ if __name__ == "__main__":
         chosen_recipes, total_cost, total_time = meal_plan
 
         print("\nMeal Plan:")
-        for recipe in chosen_recipes:
-            print("-", recipe)
+        for name in chosen_recipes:
+            recipe = [r for r in recipes if r["name"] == name][0]
+            print("-", name, "|", recipe["minutes"], "min | $", recipe["cost"],
+                  "| score:", round(suitability(recipe, user), 2))
 
         print("\nTotal Cost: $", round(total_cost, 2))
-        print("Total Time:", total_time, "minutes")
+        print("Total Time (all meals):", total_time, "minutes")
         print("A* Search Cost:", round(search_cost, 2))
         print("States Explored:", states_explored)
