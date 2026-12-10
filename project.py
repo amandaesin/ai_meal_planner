@@ -151,7 +151,7 @@ def get_user_preferences():
       ).lower()
 
       ingredients = input(
-            "Enter ingredients you already have, serparated by commas: "
+            "Enter ingredients you already have, separated by commas: "
       )
 
       ingredients = [
